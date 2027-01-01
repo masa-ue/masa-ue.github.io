@@ -22,7 +22,7 @@ export const mainWorks = [
 export const topics = [
   {
     id: "science",
-    title: "Programmable Protein Design",
+    title: "Programmable Protein Design with Specialized AI Models",
     highlights: [
       { label: "ESMFold2 paper", tag: "ESMFold2", paper: papers.esmfold2 },
     ],
