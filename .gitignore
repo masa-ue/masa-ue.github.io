@@ -1,0 +1,16 @@
+# macOS metadata
+.DS_Store
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Web dependencies and generated files
+node_modules/
+dist/
+coverage/
+.astro/

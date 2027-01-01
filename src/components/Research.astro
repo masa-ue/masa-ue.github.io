@@ -1,0 +1,88 @@
+---
+import Icon from "./Icon.astro";
+import { mainWorks, topics } from "../data/research";
+---
+<section id="research" class="block">
+  <h2>Current Research</h2>
+  <div class="topics main-works">
+    {mainWorks.map(work => (
+      <article>
+        <h3>
+          <a class="topic" href={work.article}>
+            <span class="art"><img src={"/images/" + work.image} width="1560" height="540" alt="" /></span>
+            <span class="topic-title">{work.title}</span>
+          </a>
+        </h3>
+        <p>{work.paperTitle}</p>
+        <div class="actions">
+          <a href={work.article} aria-label={"OpenAI article on " + work.title}>
+            OpenAI article <Icon name="upRight" size={15} />
+          </a>
+          <a href={work.paper} aria-label={"Paper (" + work.format + ") — " + work.paperTitle}>
+            Paper ({work.format}) <Icon name="upRight" size={15} />
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<section id="old-research" class="block">
+  <h2>Selected Research (Old)</h2>
+  <div class="topics">
+    {topics.map(topic => (
+      <article>
+        <button class="topic" data-open={topic.id} aria-haspopup="dialog">
+          <span class="art"><img src={"/images/" + topic.id + ".webp"} width="640" height="320" alt="" /></span>
+          <span class="topic-title">{topic.title} <Icon name="upRight" size={19} /></span>
+        </button>
+        <p>{topic.summary}</p>
+        {topic.highlights && (
+          <div class="actions highlighted-papers">
+            {topic.highlights.map(({ label, paper }) => (
+              <a href={paper.url} title={paper.title}>
+                {label} <Icon name="upRight" size={15} />
+              </a>
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
+{topics.map(topic => (
+  <dialog class="research-detail" id={topic.id} aria-labelledby={topic.id + "-heading"}>
+    <div class="modal">
+      <button class="icon-button dismiss" data-dismiss aria-label="Close"><Icon name="close" /></button>
+      <h2 id={topic.id + "-heading"}>{topic.title}</h2>
+      <p>{topic.detail}</p>
+      <div class="gallery" aria-live="polite">
+        {topic.figures.map((fig, i) => (
+          <figure hidden={i !== 0}>
+            <a href={"/images/" + fig.src} target="_blank" rel="noopener" aria-label="Open full-size figure">
+              <img src={"/images/" + fig.src} loading="lazy" alt={fig.caption} />
+            </a>
+            <figcaption>{fig.caption}</figcaption>
+          </figure>
+        ))}
+        {topic.figures.length > 1 && (
+          <div class="gallery-nav">
+            <button class="icon-button" data-step="-1" aria-label="Previous figure"><Icon name="left" /></button>
+            <span>1 / {topic.figures.length}</span>
+            <button class="icon-button" data-step="1" aria-label="Next figure"><Icon name="right" /></button>
+          </div>
+        )}
+      </div>
+      <h3>Related papers</h3>
+      {[
+        ...(topic.highlights ?? []),
+        ...topic.papers.map(paper => ({ paper, tag: undefined })),
+      ].map(({ paper, tag }) => (
+        <a class="related" href={paper.url}>
+          <span>{paper.venue} {paper.year}</span>
+          <div>{tag && <strong>{tag} · </strong>}{paper.title}</div>
+          <Icon name="upRight" size={18} />
+        </a>
+      ))}
+    </div>
+  </dialog>
+))}

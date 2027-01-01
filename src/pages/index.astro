@@ -1,0 +1,74 @@
+---
+import Page from "../layouts/Page.astro";
+import Icon from "../components/Icon.astro";
+import Research from "../components/Research.astro";
+import { scholar } from "../data/publications";
+---
+<Page
+  title="Masatoshi Uehara · Research"
+  description="Masatoshi Uehara, researcher at OpenAI. Large language models for the life sciences and drug discovery, diffusion models, and reinforcement learning."
+>
+  <section class="intro" aria-labelledby="name">
+    <div class="identity">
+      <h1 id="name">Masatoshi Uehara</h1>
+      <span class="kanji" lang="ja">上原 雅俊</span>
+    </div>
+    <p class="role">Member of Technical Staff at <a href="https://openai.com/">OpenAI</a></p>
+    <img class="portrait" src="/images/masatoshi-uehara.jpg" width="187" height="230" alt="Masatoshi Uehara" fetchpriority="high" />
+    <div class="bio">
+      <p>I develop large language models (GPTs) to advance research in the life sciences and accelerate drug discovery.</p>
+      <p>Previously, I worked at <a href="https://www.gene.com/">Genentech</a>, <a href="https://www.evolutionaryscale.ai/">EvolutionaryScale</a>, and <a href="https://biohub.org/">Biohub</a>. I received my Ph.D. in Computer Science from <a href="https://www.cs.cornell.edu/">Cornell University</a> in 2023.</p>
+    </div>
+    <div class="contacts">
+      <button data-open="email"><Icon name="email" /> Email</button>
+      <a href={scholar}><Icon name="scholar" size={23} /> Google Scholar</a>
+      <a href="https://github.com/masa-ue"><Icon name="github" size={19} /> GitHub</a>
+      <a href="https://www.linkedin.com/in/masatoshi-uehara-391314196/"><Icon name="linkedin" size={19} /> LinkedIn</a>
+    </div>
+  </section>
+  <Research />
+  <section id="talks" class="block">
+    <h2>Talks, Panels &amp; Tutorials</h2>
+    <ul class="appearances">
+      <li>
+        <time datetime="2026-12">December 2026</time>
+        <div>
+          <p>Invited talk at NeurIPS · <a href="https://bento-neurips.github.io/">Paradigm Shift? Generative Biology Without Diffusion Models</a></p>
+          <p>Panelist at NeurIPS · <a href="https://bento-neurips.github.io/#panelists">BeNTo: Beyond Next-Token Prediction</a></p>
+          <p>Panelist at NeurIPS · <a href="https://www.simbiochem.com/#agenda">Agents &amp; Simulations at SIMBIOCHEM II</a></p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-07">July 2026</time>
+        <p>Invited panelist at ICML · <a href="https://genbio-workshop.github.io/2026/#schedule">Generative and Agentic AI for Biology (GenBio)</a></p>
+      </li>
+      <li>
+        <time datetime="2025-07">July 2025</time>
+        <p>Invited talk at ICML · <a href="https://slideslive.com/39044456">Reward-Guided Generation in Diffusion Models: Toward Programmable Protein Design</a></p>
+      </li>
+    </ul>
+  </section>
+  <section class="block service">
+    <h2>Academic Service</h2>
+    <dl class="service-roles">
+      <dt>Area Chair</dt>
+      <dd>NeurIPS and ICML (2024–2026), ICLR (2026), ALT (2024)</dd>
+      <dt>Co-organizer</dt>
+      <dd>
+        <p><a href="https://agenticls.github.io/organizers.html">Agentic AI for Biological Discovery (AgenticLS)</a> at NeurIPS 2026</p>
+        <p><a href="https://sites.google.com/view/newmodality-aidrug/home">AI for New Drug Modalities</a> at NeurIPS 2024</p>
+        <p><a href="https://sites.google.com/view/causal-sequential-decisions">Causal Inference Challenges in Sequential Decision Making: Bridging Theory and Practice</a> at NeurIPS 2021</p>
+      </dd>
+    </dl>
+  </section>
+
+  <dialog id="email" aria-labelledby="email-title">
+    <div class="modal">
+      <button class="icon-button dismiss" data-dismiss aria-label="Close"><Icon name="close" /></button>
+      <h2 id="email-title">Email</h2>
+      <p>Please use my personal email address. I no longer use my Cornell address.</p>
+      <a class="address" data-address></a>
+      <button class="primary" data-copy><Icon name="copy" size={17} /><span aria-live="polite">Copy email address</span></button>
+    </div>
+  </dialog>
+</Page>

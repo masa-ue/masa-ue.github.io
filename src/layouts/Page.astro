@@ -1,0 +1,55 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/source-serif-4/standard.css";
+import "../styles/site.css";
+import Icon from "../components/Icon.astro";
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const home = Astro.url.pathname === "/";
+const prefix = home ? "" : "/";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap topbar">
+        <a class="signature" href={prefix + "#home"} aria-label="Masatoshi Uehara, home">
+          <img src="/mark.svg" alt="" width="62" height="36" />
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href={prefix + "#home"} aria-current={home ? "location" : undefined}>Home</a>
+          <a href={prefix + "#research"}>Research</a>
+          <a href={prefix + "#talks"}>Talks, Panels &amp; Tutorials</a>
+        </nav>
+        <button class="theme icon-button" aria-label="Toggle dark mode" aria-pressed="false">
+          <Icon name="moon" /><Icon name="sun" />
+        </button>
+        <button class="nav-toggle icon-button" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+          <Icon name="menu" size={24}/><Icon name="close" size={24}/>
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <slot />
+    </main>
+    <footer class="wrap"><span>© {new Date().getFullYear()} Masatoshi Uehara</span><a href="#home">Back to top <Icon name="up" size={16}/></a></footer>
+    <script src="../site.ts"></script>
+  </body>
+</html>
