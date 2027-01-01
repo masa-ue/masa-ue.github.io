@@ -10,7 +10,7 @@ export const mainWorks = [
     format: "bioRxiv",
   },
   {
-    title: "Reconstructing Molecular Structures with AI",
+    title: "Reconstructing Molecular Structures with AI (Cryo-EM)",
     image: "cryoanalysisbench.webp",
     article: "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
     paper: "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
